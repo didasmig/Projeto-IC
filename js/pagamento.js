@@ -118,8 +118,8 @@ function simularPagamento(metodo) {
         return;
     }
 
-    // Escolher uma compra ao acaso
-    const compra = compras[Math.floor(Math.random() * compras.length)];
+    // O mesmo produto tem sempre o mesmo preço.
+    const compra = compras[Number(document.getElementById("compra-simulada").value)];
 
     if (modoConjunta) {
         pagarComContaConjunta(compra, metodo);
@@ -157,6 +157,14 @@ function simularPagamento(metodo) {
     popupSaldo.textContent = "Novo saldo: " + formatarEuros(novoSaldo);
     popup.hidden = false;
 }
+
+const escolha = document.getElementById("compra-simulada");
+compras.forEach((compra, indice) => {
+    const opcao = document.createElement("option");
+    opcao.value = indice;
+    opcao.textContent = compra.destino + " · " + formatarEuros(compra.valor);
+    escolha.appendChild(opcao);
+});
 
 document.querySelectorAll(".botao-pagamento").forEach((botao) => {
     botao.addEventListener("click", () => {

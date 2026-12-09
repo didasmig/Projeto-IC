@@ -54,7 +54,7 @@ function obterBilhetes() {
     }
 }
 
-function guardarBilhete(codigo) {
+function guardarBilhete(bilhete) {
 
     const chave = chaveDoUtilizador("bilhetesBanDy");
 
@@ -65,10 +65,9 @@ function guardarBilhete(codigo) {
 
     const lista = obterBilhetes();
 
-    lista.unshift({
-        codigo: codigo,
-        data: new Date().toISOString()
-    });
+    const novo = { ...bilhete, data: new Date().toISOString() };
+    lista.unshift(novo);
+    registarCodigoBilhete(novo);
 
     localStorage.setItem(chave, JSON.stringify(lista));
 }
@@ -140,6 +139,11 @@ botaoImagem.addEventListener("click", () => ficheiroQr.click());
 
 ficheiroQr.addEventListener("change", () => {
 
+    if (typeof jsQR !== "function") {
+        mostrarMensagem("Leitor QR indisponível. Escreve o código no separador Código.");
+        ficheiroQr.value = "";
+        return;
+    }
     const ficheiro = ficheiroQr.files[0];
 
     if (!ficheiro) {
@@ -202,13 +206,19 @@ formularioBilhete.addEventListener("submit", (e) => {
         return;
     }
 
-    guardarBilhete(codigo);
+    const bilhete = procurarCodigoBilhete(codigo);
+    if (!bilhete) {
+        mostrarMensagem("Código desconhecido ou associado a outro utilizador. Usa um código de teste válido.");
+        return;
+    }
+    guardarBilhete(bilhete);
+    document.getElementById("ver-bilhete-adicionado").href = "festival.html?id=" + encodeURIComponent(bilhete.festival) + "&origem=inicio#bilhetes-festival";
 
     formularioBilhete.reset();
     botaoConfirmarBilhete.disabled = true;
     mostrarMensagem("");
 
-    mostrarNotificacaoBilhete("Código: " + codigo);
+    mostrarNotificacaoBilhete(FESTIVAIS[bilhete.festival].nome + " · Código: " + codigo);
 });
 
 /* =================================
@@ -227,7 +237,7 @@ function mostrarNotificacaoBilhete(mensagem) {
     notificacaoBilhete.hidden = false;
 
     clearTimeout(temporizadorBilhete);
-    temporizadorBilhete = setTimeout(fecharNotificacaoBilhete, 6000);
+    // Manter a confirmação até o utilizador fechar ou consultar o bilhete.
 }
 
 document.getElementById("notificacao-bilhete-fechar")

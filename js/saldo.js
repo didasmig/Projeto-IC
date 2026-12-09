@@ -1,7 +1,7 @@
 
 // SALDO E MOVIMENTOS DE CADA CONTA
 
-const SALDO_INICIAL = 0;
+// O saldo inicial de cada perfil está definido em autenticacao.js (ESTADO_INICIAL).
 
 // Obter saldo da conta
 function obterSaldo() {
@@ -16,7 +16,7 @@ function obterSaldo() {
     if (localStorage.getItem(chave) === null) {
         localStorage.setItem(
             chave,
-            SALDO_INICIAL.toFixed(2)
+            saldoInicialDe(obterUtilizador().id).toFixed(2)
         );
     }
 
@@ -144,7 +144,7 @@ function creditarTransferencia(idDestino, valor, nomeRemetente) {
     const chaveMovimentos = `BanDy_${idDestino}_movimentosBanDy`;
 
     const atual = localStorage.getItem(chaveSaldo) === null
-        ? SALDO_INICIAL
+        ? saldoInicialDe(idDestino)
         : Number(localStorage.getItem(chaveSaldo));
 
     localStorage.setItem(
@@ -173,3 +173,5 @@ function creditarTransferencia(idDestino, valor, nomeRemetente) {
 
     localStorage.setItem(chaveMovimentos, JSON.stringify(movimentos.slice(0, 10)));
 }
+
+window.addEventListener("pageshow", mostrarSaldo);

@@ -39,7 +39,7 @@ const DADOS_FESTIVAIS = {
         iniciais: "MS",
         mes: "Agosto",
         diaInicio: 12,
-        diaFim: 17,
+        diaFim: 16,
         local: "Azenhas do Mar",
         latitude: 38.8393,
         longitude: -9.4609,
@@ -191,4 +191,42 @@ function obterProximaEdicao(festival, hoje = new Date()) {
         inicio: new Date(ano, mes, festival.diaInicio),
         fim: fim
     };
+}
+
+// Códigos de demonstração e bilhetes comprados neste navegador.
+// Não valida bilhetes de operadores reais.
+function obterCodigosBilhetes() {
+    try { return JSON.parse(localStorage.getItem("codigosBilhetesBanDy") || "{}"); }
+    catch (erro) { return {}; }
+}
+function registarCodigoBilhete(bilhete) {
+    const codigos = obterCodigosBilhetes();
+    codigos[bilhete.codigo] = { ...bilhete, titular: obterUtilizador().id };
+    localStorage.setItem("codigosBilhetesBanDy", JSON.stringify(codigos));
+}
+// Bilhete já existente, ainda por associar (tarefa 2 do teste). Fica disponível em qualquer perfil.
+const CODIGOS_TESTE = {
+    "AXR3MVB": { festival: "nos-alive", tipo: "diario", dia: "29" }
+};
+function procurarCodigoBilhete(codigo) {
+    if (CODIGOS_TESTE[codigo] && !obterCodigosBilhetes()[codigo]) {
+        return { codigo, ...CODIGOS_TESTE[codigo] };
+    }
+    const guardado = obterCodigosBilhetes()[codigo];
+    if (guardado && guardado.festival) {
+        if (guardado.titular !== obterUtilizador().id) return null;
+        return guardado;
+    }
+    // Os códigos externos simulados têm o formato INICIAIS + DIA + DEMO.
+    for (const [id, festival] of Object.entries(FESTIVAIS)) {
+        for (const dia of festival.dias) {
+            if (codigo === festival.iniciais + dia.id + "DEMO") {
+                return { codigo, festival: id, tipo: "diario", dia: dia.id };
+            }
+        }
+        if (codigo === festival.iniciais + "PASSEDEMO") {
+            return { codigo, festival: id, tipo: "passe", dia: null };
+        }
+    }
+    return null;
 }

@@ -21,6 +21,19 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("festival-datas").textContent = festival.datas;
     document.getElementById("festival-local").textContent = festival.local;
 
+    const programacao = document.getElementById("programacao-festival");
+    const artistas = ["Maré Azul", "Luz do Norte", "Som do Sul", "Ponto de Encontro", "Onda Nova"];
+    festival.dias.forEach((dia, indice) => {
+        const item = document.createElement("li");
+        const titulo = document.createElement("strong");
+        titulo.textContent = dia.rotulo;
+        const concertos = document.createElement("p");
+        concertos.textContent = "18:00 · Palco 2 · " + artistas[indice % artistas.length] +
+            " / 21:00 · Palco principal · " + artistas[(indice + 2) % artistas.length];
+        item.append(titulo, concertos);
+        programacao.appendChild(item);
+    });
+
     // Mapa (OpenStreetMap) centrado no local do festival
     const margem = 0.012;
     const caixa = [
@@ -39,14 +52,20 @@ document.addEventListener("DOMContentLoaded", () => {
         "&mlon=" + festival.longitude +
         "#map=15/" + festival.latitude + "/" + festival.longitude;
 
+    const origem = new URLSearchParams(location.search).get("origem") === "inicio" ? "inicio" : "catalogo";
+    document.getElementById("voltar-lista-festivais").href = origem === "inicio" ? "inicio.html" : "adicionar_festival.html";
+
     // Botão comprar bilhete
     document.getElementById("botao-comprar-bilhete").href =
-        "comprar_bilhete.html?id=" + encodeURIComponent(festival.id);
+        "comprar_bilhete.html?id=" + encodeURIComponent(festival.id) + "&origem=" + origem;
 
     document.getElementById("conteudo-festival").hidden = false;
 
     mostrarBilhetes(festival);
     configurarRemocao(festival);
+    if (location.hash === "#bilhetes-festival") {
+        document.getElementById("bilhetes-festival").scrollIntoView();
+    }
 });
 
 /* =================================
@@ -157,7 +176,9 @@ function criarCartaoBilhete(bilhete, festival, numero) {
         botaoZoom.type = "button";
         botaoZoom.classList.add("botao-zoom-qr");
         botaoZoom.setAttribute("aria-label", "Ampliar código QR");
-        botaoZoom.innerHTML = '<i class="fa-solid fa-magnifying-glass-plus"></i>';
+        const iconeZoom = document.createElement("i");
+        iconeZoom.className = "fa-solid fa-magnifying-glass-plus";
+        botaoZoom.appendChild(iconeZoom);
         botaoZoom.addEventListener("click", () => abrirZoomQr(bilhete.codigo));
 
         contentor.appendChild(botaoZoom);
@@ -183,7 +204,17 @@ function criarCartaoBilhete(bilhete, festival, numero) {
     const codigo = document.createElement("small");
     codigo.textContent = "Código: " + bilhete.codigo;
 
-    texto.append(nome, dia, codigo);
+    const remover = document.createElement("button");
+    remover.type = "button";
+    remover.className = "botao-remover-bilhete";
+    remover.textContent = "Remover da minha lista";
+    remover.addEventListener("click", () => pedirRemocao(festival, bilhete));
+    texto.append(nome, dia, codigo, remover);
+    if (!imagem) {
+        const aviso = document.createElement("small");
+        aviso.textContent = "QR indisponível. Usa o código do bilhete.";
+        texto.appendChild(aviso);
+    }
     cartao.appendChild(texto);
 
     return cartao;
@@ -194,9 +225,7 @@ function mostrarBilhetes(festival) {
     const bilhetes = lerBilhetesDaConta()
         .filter((bilhete) => bilhete.festival === festival.id);
 
-    if (bilhetes.length === 0) {
-        return;
-    }
+    document.getElementById("bilhetes-festival").hidden = bilhetes.length === 0;
 
     const lista = document.getElementById("lista-bilhetes");
 
@@ -206,10 +235,7 @@ function mostrarBilhetes(festival) {
         lista.appendChild(criarCartaoBilhete(bilhete, festival, indice + 1));
     });
 
-    document.getElementById("bilhetes-festival").hidden = false;
-
-    // Já tens bilhete: o botão de compra deixa de aparecer
-    document.getElementById("botao-comprar-bilhete").hidden = true;
+    atualizarInfoBilhetes(festival);
 }
 
 /* =================================
@@ -234,70 +260,47 @@ function lerBilhetesDaConta() {
     }
 }
 
-function configurarRemocao(festival) {
+// Remover da lista não cancela o bilhete nem altera o saldo.
+let codigoARemover = null;
 
+function atualizarInfoBilhetes(festival) {
+    const quantidade = lerBilhetesDaConta().filter(b => b.festival === festival.id).length;
     const info = document.getElementById("info-bilhetes");
-    const botao = document.getElementById("botao-remover-festival");
+    info.textContent = "Tens " + quantidade + (quantidade === 1 ? " bilhete" : " bilhetes") + " para este festival.";
+    info.hidden = quantidade === 0;
+    document.getElementById("botao-remover-festival").hidden = quantidade === 0;
+    document.getElementById("botao-comprar-bilhete").textContent = quantidade ? "Comprar outro bilhete" : "Comprar bilhete";
+}
+
+function pedirRemocao(festival, bilhete = null) {
+    codigoARemover = bilhete ? bilhete.codigo : null;
+    document.getElementById("remover-titulo").textContent = bilhete ? "Remover bilhete da lista" : "Remover festival da lista";
+    document.getElementById("remover-texto").textContent =
+        (bilhete ? "O bilhete " + bilhete.codigo : "Todos os bilhetes de " + festival.nome) +
+        " sairão da tua lista. A compra não é cancelada, não há reembolso e podes voltar a associar o código.";
+    document.getElementById("popup-remover-festival").hidden = false;
+    document.getElementById("remover-cancelar").focus();
+}
+
+function configurarRemocao(festival) {
     const popup = document.getElementById("popup-remover-festival");
-
-    const quantidade = lerBilhetesDaConta()
-        .filter((bilhete) => bilhete.festival === festival.id).length;
-
-    if (quantidade === 0) {
-        return;
-    }
-
-    info.textContent = quantidade === 1
-        ? "Tens 1 bilhete para este festival."
-        : "Tens " + quantidade + " bilhetes para este festival.";
-
-    info.hidden = false;
-    botao.hidden = false;
-
-    function fechar() {
-        popup.hidden = true;
-    }
-
-    botao.addEventListener("click", () => {
-
-        document.getElementById("remover-texto").textContent =
-            "O festival " + festival.nome + " deixa de aparecer na página inicial " +
-            "e os teus " + quantidade + (quantidade === 1 ? " bilhete é removido" : " bilhetes são removidos") +
-            ". O valor pago não é reembolsado.";
-
-        popup.hidden = false;
-        document.getElementById("remover-cancelar").focus();
-    });
-
+    function fechar() { popup.hidden = true; codigoARemover = null; }
+    document.getElementById("botao-remover-festival").addEventListener("click", () => pedirRemocao(festival));
     document.getElementById("remover-cancelar").addEventListener("click", fechar);
-
-    popup.addEventListener("click", (e) => {
-        if (e.target === popup) {
-            fechar();
-        }
-    });
-
-    document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && !popup.hidden) {
-            fechar();
-        }
-    });
-
+    popup.addEventListener("click", e => { if (e.target === popup) fechar(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !popup.hidden) fechar(); });
     document.getElementById("remover-confirmar").addEventListener("click", () => {
-
         const chave = chaveDoUtilizador("bilhetesBanDy");
-
-        if (!chave) {
-            mostrarBloqueioBanDy();
-            return;
-        }
-
-        // Manter os bilhetes de todos os outros festivais
-        const restantes = lerBilhetesDaConta()
-            .filter((bilhete) => bilhete.festival !== festival.id);
-
+        if (!chave) return;
+        const lista = lerBilhetesDaConta();
+        const remover = lista.filter(b => b.festival === festival.id && (!codigoARemover || b.codigo === codigoARemover));
+        remover.forEach(registarCodigoBilhete);
+        const restantes = lista.filter(b => !remover.includes(b));
         localStorage.setItem(chave, JSON.stringify(restantes));
-
-        window.location.href = "inicio.html";
+        fechar();
+        mostrarBilhetes(festival);
+        document.getElementById("estado-remocao").textContent = remover.length === 1
+            ? "Bilhete removido da lista. Continua válido."
+            : "Bilhetes removidos da lista. Continuam válidos.";
     });
 }

@@ -35,16 +35,18 @@
 
             <!-- Resumo do depósito -->
             <div class="resumo-deposito">
-                <span>Valor a depositar</span>
+                <span>Valor a depositar na carteira pessoal</span>
                 <strong id="resumo-valor"></strong>
             </div>
 
+
+            <p class="texto-conta-conjunta">Simulação académica. Não introduzas dados reais nem efetues pagamentos externos.</p>
 
             <!-- MBWay -->
             <form class="formulario-transferencia formulario-conta" data-ecra="MBWay" novalidate hidden>
 
                 <p class="texto-conta-conjunta">
-                    Vamos enviar um pedido de pagamento para a tua app MB WAY.
+                    Introduz um número fictício para simular um pedido MB WAY (ex.: 912 345 678).
                 </p>
 
                 <label for="telemovel-mbway">Número de telemóvel</label>
@@ -61,7 +63,7 @@
             <form class="formulario-transferencia formulario-conta" data-ecra="PayPal" novalidate hidden>
 
                 <p class="texto-conta-conjunta">
-                    Inicia sessão na tua conta PayPal para autorizar o pagamento.
+                    Usa um email e uma palavra-passe fictícios para simular a autorização.
                 </p>
 
                 <label for="email-paypal">Email</label>
@@ -81,7 +83,7 @@
             <form class="formulario-transferencia formulario-conta" data-ecra="Multibanco" novalidate hidden>
 
                 <p class="texto-conta-conjunta">
-                    Paga num multibanco ou no homebanking com os dados abaixo.
+                    Referência fictícia para demonstração. Não efetues um pagamento real.
                 </p>
 
                 <dl class="dados-multibanco">
@@ -100,12 +102,12 @@
             <form class="formulario-transferencia formulario-conta" data-ecra="ApplePay" novalidate hidden>
 
                 <p class="texto-conta-conjunta">
-                    Confirma o pagamento com Apple Pay no teu dispositivo.
+                    Simula uma autorização com Apple Pay.
                 </p>
 
                 <p class="mensagem-conta" role="alert"></p>
 
-                <button type="submit">Confirmar com Face ID</button>
+                <button type="submit">Simular autorização</button>
             </form>
             
             <p class="mensagem-conta sucesso" id="estado-processamento" role="status"></p>
@@ -115,6 +117,16 @@
         </section>
 
 
+        <div class="popup-fundo" id="popup-confirmar-deposito" hidden>
+            <div class="popup" role="dialog" aria-modal="true" aria-labelledby="titulo-confirmar-deposito">
+                <h3 id="titulo-confirmar-deposito">Confirmar carregamento</h3>
+                <p id="texto-confirmar-deposito"></p>
+                <div class="popup-botoes">
+                    <button type="button" class="popup-fechar popup-cancelar" id="cancelar-carregamento">Cancelar</button>
+                    <button type="button" class="popup-fechar" id="confirmar-carregamento">Confirmar</button>
+                </div>
+            </div>
+        </div>
         <!-- Pop-up de depósito concluído -->
         <div class="popup-fundo" id="popup-deposito" hidden>
             <div class="popup popup-positivo" role="dialog" aria-modal="true" aria-labelledby="popup-deposito-titulo">
@@ -122,7 +134,7 @@
                 <p class="popup-valor valor-positivo" id="popup-deposito-valor"></p>
                 <p id="popup-deposito-metodo"></p>
                 <p id="popup-deposito-saldo"></p>
-                <a href="carteira.html" class="popup-fechar ligacao-botao">Voltar à carteira</a>
+                <a href="carteira.html" id="regresso-deposito" class="popup-fechar ligacao-botao">Voltar à carteira</a>
             </div>
         </div>
 

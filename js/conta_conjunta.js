@@ -138,7 +138,43 @@ function mostrarMovimentosConjunta(conta) {
     });
 }
 
+function mostrarConvites() {
+    const eu = obterUtilizador();
+    const painel = document.getElementById("convites-conjunta");
+    const lista = document.getElementById("lista-convites");
+    lista.textContent = "";
+    const convites = obterContasConjuntas().filter(c => (c.convites || []).includes(eu.id));
+    painel.hidden = convites.length === 0;
+    convites.forEach(conta => {
+        const texto = document.createElement("p");
+        texto.textContent = "Convite de " + listaDeTitulares(conta) + " para «" + conta.nome + "».";
+        const aceitar = document.createElement("button");
+        aceitar.type = "button";
+        aceitar.textContent = "Aceitar convite";
+        aceitar.className = "botao-secundario";
+        aceitar.disabled = Boolean(obterContaConjunta());
+        const recusar = document.createElement("button");
+        recusar.type = "button";
+        recusar.textContent = "Recusar";
+        recusar.className = "botao-secundario";
+        function responder(aceite) {
+            const contas = obterContasConjuntas();
+            const atual = contas.find(c => c.id === conta.id);
+            if (!atual || !(atual.convites || []).includes(eu.id)) return;
+            if (aceite && (obterContaConjunta() || atual.titulares.length >= MAX_TITULARES)) return;
+            atual.convites = atual.convites.filter(id => id !== eu.id);
+            if (aceite) atual.titulares.push(eu.id);
+            guardarContasConjuntas(contas);
+            mostrarContaConjunta();
+        }
+        aceitar.addEventListener("click", () => responder(true));
+        recusar.addEventListener("click", () => responder(false));
+        lista.append(texto, aceitar, recusar);
+    });
+}
+
 function mostrarContaConjunta() {
+    mostrarConvites();
 
     const conta = obterContaConjunta();
 
@@ -155,6 +191,8 @@ function mostrarContaConjunta() {
         (conta.titulares.length === 1 ? "Titular: " : "Titulares: ") +
         listaDeTitulares(conta);
 
+    document.getElementById("convites-pendentes").textContent = (conta.convites || []).length
+        ? "A aguardar aceitação: " + conta.convites.map(nomeDoTitular).join(", ") : "";
     mostrarSaldoConjunta();
     mostrarMovimentosConjunta(conta);
 }
@@ -199,6 +237,7 @@ function criarContaConjunta(evento) {
     }
 
     const contas = obterContasConjuntas();
+    if (obterContaConjunta()) { mostrarContaConjunta(); return; }
 
     if (contas.some((conta) => conta.titulares.includes(outro.id))) {
         erro.textContent = "Este utilizador já tem uma conta conjunta.";
@@ -206,9 +245,10 @@ function criarContaConjunta(evento) {
     }
 
     contas.push({
-        id: crypto.randomUUID(),
+        id: "conjunta-" + eu.id,
         nome: nome,
-        titulares: [eu.id, outro.id],
+        titulares: [eu.id],
+        convites: [outro.id],
         saldo: 0,
         movimentos: []
     });
@@ -301,7 +341,7 @@ function creditarUtilizador(id, valor) {
     const chaveMovimentos = `BanDy_${id}_movimentosBanDy`;
 
     const atual = localStorage.getItem(chaveSaldo) === null
-        ? SALDO_INICIAL
+        ? saldoInicialDe(id)
         : Number(localStorage.getItem(chaveSaldo));
 
     localStorage.setItem(chaveSaldo, arredondar(atual + valor).toFixed(2));
@@ -420,7 +460,7 @@ function adicionarMembro(evento) {
         return;
     }
 
-    if (conta.titulares.length >= MAX_TITULARES) {
+    if (conta.titulares.length + (conta.convites || []).length >= MAX_TITULARES) {
         erro.textContent = "A conta já tem o máximo de " + MAX_TITULARES + " titulares.";
         return;
     }
@@ -442,13 +482,21 @@ function adicionarMembro(evento) {
         return;
     }
 
-    conta.titulares.push(novo.id);
+    conta.convites = conta.convites || [];
+    if (conta.convites.includes(novo.id)) {
+        erro.textContent = "Já existe um convite pendente para este utilizador.";
+        return;
+    }
+    conta.convites.push(novo.id);
 
     guardarContasConjuntas(contas);
 
     fecharFormularioMembro();
     mostrarContaConjunta();
 }
+
+let depositoConjuntoConfirmado = false;
+let depositoConjuntoPendente = null;
 
 function confirmarMovimento(evento) {
 
@@ -486,6 +534,17 @@ function confirmarMovimento(evento) {
             return;
         }
 
+        if (depositoConjuntoConfirmado && (!depositoConjuntoPendente || depositoConjuntoPendente.valor !== valor || depositoConjuntoPendente.conta !== conta.id)) {
+            erro.textContent = "O depósito foi alterado. Confirma novamente.";
+            return;
+        }
+        if (!depositoConjuntoConfirmado) {
+            depositoConjuntoPendente = { valor, conta: conta.id };
+            document.getElementById("resumo-deposito-conjunta").textContent = "Transferir " + formatarEuros(valor) + " da carteira pessoal para a conta «" + conta.nome + "»?";
+            document.getElementById("popup-deposito-conjunta").hidden = false;
+            document.getElementById("cancelar-deposito-conjunta").focus();
+            return;
+        }
         atualizarSaldo(arredondar(meuSaldo - valor));
         conta.saldo = arredondar(conta.saldo + valor);
 
@@ -572,6 +631,20 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!document.getElementById("sem-conta") || !temSessao()) {
         return;
     }
+
+    const popupDeposito = document.getElementById("popup-deposito-conjunta");
+    function cancelarDeposito() { popupDeposito.hidden = true; depositoConjuntoPendente = null; }
+    document.getElementById("cancelar-deposito-conjunta").addEventListener("click", cancelarDeposito);
+    popupDeposito.addEventListener("click", e => { if (e.target === popupDeposito) cancelarDeposito(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !popupDeposito.hidden) cancelarDeposito(); });
+    document.getElementById("confirmar-deposito-conjunta").addEventListener("click", () => {
+        if (popupDeposito.hidden) return;
+        popupDeposito.hidden = true;
+        depositoConjuntoConfirmado = true;
+        document.getElementById("formulario-movimento").requestSubmit();
+        depositoConjuntoConfirmado = false;
+        depositoConjuntoPendente = null;
+    });
 
     document.getElementById("formulario-criar-conta")
         .addEventListener("submit", criarContaConjunta);

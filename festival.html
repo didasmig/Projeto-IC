@@ -28,7 +28,7 @@
         <!-- Cabeçalho -->
         <header class="barra-superior">
 
-            <a href="adicionar_festival.html" class="botao-voltar">
+            <a href="adicionar_festival.html" class="botao-voltar" id="voltar-lista-festivais" aria-label="Voltar à lista de festivais">
                 ←
             </a>
 
@@ -66,6 +66,11 @@
                 </li>
             </ul>
 
+            <section class="programacao-festival" aria-labelledby="titulo-programacao">
+                <h2 id="titulo-programacao">Cartaz e horários</h2>
+                <p class="subtitulo-bilhete">Programação fictícia para testar o protótipo.</p>
+                <ul id="programacao-festival"></ul>
+            </section>
             <!-- Mapa -->
             <div class="mapa-festival">
                 <iframe id="festival-mapa"
@@ -85,16 +90,17 @@
                 <div class="lista-bilhetes" id="lista-bilhetes"></div>
             </section>
 
-            <!-- Comprar bilhete (escondido se já tens bilhete) -->
+            <!-- Comprar bilhete, mesmo quando já existem bilhetes -->
             <a class="botao-comprar-bilhete" id="botao-comprar-bilhete" href="comprar_bilhete.html">
                 Comprar Bilhete
             </a>
 
             <!-- Só aparece se já tiveres bilhete deste festival -->
             <p class="info-bilhetes" id="info-bilhetes" hidden></p>
+            <p id="estado-remocao" class="mensagem-conta sucesso" role="status"></p>
 
             <button type="button" class="botao-remover-festival" id="botao-remover-festival" hidden>
-                <i class="fa-solid fa-trash"></i> Remover festival
+                <i class="fa-solid fa-trash"></i> Remover todos da minha lista
             </button>
 
         </section>

@@ -1,4 +1,9 @@
 
+const regresso = new URLSearchParams(location.search).get("regresso");
+const regressoCompra = regresso && /^comprar_bilhete\.html\?id=[a-z0-9-]+(?:&[a-z]+=[a-z0-9-]*)*$/i.test(regresso) ? regresso : null;
+if (regressoCompra) document.getElementById("voltar-deposito").href = regressoCompra;
+const erroDeposito = document.getElementById("erro-deposito");
+
 // Elementos HTML do depósito
 const campoValor = document.getElementById(
     "valor-personalizado"
@@ -52,7 +57,8 @@ campoValor.addEventListener("input", () => {
 
 botaoConfirmar.addEventListener("click", () => {
 
-    const valor = Number(campoValor.value);
+    erroDeposito.textContent = "";
+    const valor = Math.round(Number(campoValor.value) * 100) / 100;
 
     const metodo = campoMetodo.value;
 
@@ -60,7 +66,7 @@ botaoConfirmar.addEventListener("click", () => {
     // Verificar se o valor é válido
     if (!Number.isFinite(valor) || valor <= 0) {
 
-        alert("Por favor, introduza um valor válido.");
+        erroDeposito.textContent = "Introduz um valor válido, superior a zero.";
 
         return;
 
@@ -70,7 +76,7 @@ botaoConfirmar.addEventListener("click", () => {
     // Verificar se foi escolhido um método
     if (metodo === "") {
 
-        alert("Por favor, escolha um método de pagamento.");
+        erroDeposito.textContent = "Escolhe um método de pagamento.";
 
         return;
 
@@ -83,7 +89,9 @@ botaoConfirmar.addEventListener("click", () => {
         "depositoPendenteBanDy",
         JSON.stringify({
             valor: Math.round(valor * 100) / 100,
-            metodo: metodo
+            metodo: metodo,
+            regresso: regressoCompra,
+            utilizador: obterUtilizador().id
         })
     );
 

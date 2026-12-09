@@ -47,8 +47,11 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("compra-festival").textContent =
         festivalCompra.nome + " · " + festivalCompra.datas;
 
-    document.getElementById("botao-voltar-festival").href =
-        "festival.html?id=" + encodeURIComponent(festivalCompra.id);
+    const parametros = new URLSearchParams(location.search);
+    const origem = parametros.get("origem") === "inicio" ? "inicio" : "catalogo";
+    const enderecoFestival = "festival.html?id=" + encodeURIComponent(festivalCompra.id) + "&origem=" + origem;
+    document.getElementById("botao-voltar-festival").href = enderecoFestival;
+    document.getElementById("ver-bilhete-comprado").href = "festival.html?id=" + encodeURIComponent(festivalCompra.id) + "&origem=inicio#bilhetes-festival";
 
     /* ---------- Tipos de bilhete ---------- */
 
@@ -134,6 +137,17 @@ document.addEventListener("DOMContentLoaded", () => {
         atualizarTotal();
     }
 
+    // Recuperar a seleção quando se volta de um carregamento de saldo.
+    const tipoAnterior = festivalCompra.bilhetes.find(b => b.id === parametros.get("tipo"));
+    const diaAnterior = festivalCompra.dias.find(d => d.id === parametros.get("dia"));
+    if (tipoAnterior) escolherBilhete(tipoAnterior);
+    if (diaAnterior) escolherDia(diaAnterior);
+    const quantidadeAnterior = Number(parametros.get("quantidade"));
+    if (Number.isInteger(quantidadeAnterior) && quantidadeAnterior >= 1 && quantidadeAnterior <= MAXIMO_BILHETES) {
+        quantidadeEscolhida = quantidadeAnterior;
+        atualizarTotal();
+    }
+
     /* ---------- Quantidade ---------- */
 
     function atualizarTotal() {
@@ -169,7 +183,8 @@ document.addEventListener("DOMContentLoaded", () => {
             "Saldo insuficiente. Tens " + formatarPreco(saldo) + ". ";
 
         const ligacao = document.createElement("a");
-        ligacao.href = "depositar.html";
+        const voltar = new URLSearchParams({ id: festivalCompra.id, origem, tipo: bilheteEscolhido.id, dia: diaEscolhido.id, quantidade: quantidadeEscolhida });
+        ligacao.href = "depositar.html?regresso=" + encodeURIComponent("comprar_bilhete.html?" + voltar);
         ligacao.textContent = "Depositar";
         ligacao.classList.add("link-iniciar-sessao");
 
@@ -216,11 +231,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Código único de cada bilhete
     function gerarCodigoBilhete() {
-
-        const letras = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-        const valores = crypto.getRandomValues(new Uint8Array(8));
-
-        return "BD" + Array.from(valores, (v) => letras[v % letras.length]).join("");
+        let numero = Number(localStorage.getItem("ultimoCodigoBilheteBanDy") || 0);
+        do { numero++; } while (obterCodigosBilhetes()["BD" + String(numero).padStart(8, "0")]);
+        localStorage.setItem("ultimoCodigoBilheteBanDy", String(numero));
+        return "BD" + String(numero).padStart(8, "0");
     }
 
     function confirmarCompra() {
@@ -259,13 +273,15 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             for (let i = 0; i < quantidade; i++) {
-                lista.unshift({
+                const novo = {
                     codigo: gerarCodigoBilhete(),
                     festival: festivalCompra.id,
                     tipo: bilhete.id,
                     dia: dia ? dia.id : null,
                     data: new Date().toISOString()
-                });
+                };
+                lista.unshift(novo);
+                registarCodigoBilhete(novo);
             }
 
             localStorage.setItem(chave, JSON.stringify(lista));
@@ -321,7 +337,7 @@ document.addEventListener("DOMContentLoaded", () => {
         notificacao.hidden = false;
 
         clearTimeout(temporizadorCompra);
-        temporizadorCompra = setTimeout(fecharNotificacao, 6000);
+        // A confirmação permanece até o utilizador escolher o próximo passo.
     }
 
     document.getElementById("notificacao-compra-fechar")

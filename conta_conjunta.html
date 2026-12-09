@@ -42,6 +42,10 @@
 
         <section class="conteudo-carteira">
 
+            <section id="convites-conjunta" class="formulario-conta" hidden>
+                <h2>Convites para conta conjunta</h2>
+                <div id="lista-convites"></div>
+            </section>
             <!-- Ainda sem conta conjunta: formulário de criação -->
             <section id="sem-conta" hidden>
 
@@ -68,7 +72,7 @@
 
                     <p class="mensagem-conta" id="erro-criar" role="alert"></p>
 
-                    <button type="submit">Criar conta</button>
+                    <button type="submit">Criar conta e convidar</button>
 
                 </form>
 
@@ -102,6 +106,7 @@
                 </section>
 
                 <p class="titulares-conta" id="titulares-conta"></p>
+                <p class="texto-conta-conjunta" id="convites-pendentes"></p>
 
                 <!-- Operações da conta conjunta -->
                 <section class="operacoes-carteira">
@@ -176,7 +181,7 @@
 
                     <p class="mensagem-conta" id="erro-membro" role="alert"></p>
 
-                    <button type="submit">Adicionar</button>
+                    <button type="submit">Convidar</button>
                     <button type="button" class="botao-secundario"
                             id="botao-cancelar-membro">Cancelar</button>
 
@@ -208,6 +213,16 @@
 
         </section>
 
+        <div class="popup-fundo" id="popup-deposito-conjunta" hidden>
+            <div class="popup" role="dialog" aria-modal="true" aria-labelledby="titulo-deposito-conjunta">
+                <h3 id="titulo-deposito-conjunta">Confirmar depósito</h3>
+                <p id="resumo-deposito-conjunta"></p>
+                <div class="popup-botoes">
+                    <button type="button" class="popup-fechar popup-cancelar" id="cancelar-deposito-conjunta">Cancelar</button>
+                    <button type="button" class="popup-fechar" id="confirmar-deposito-conjunta">Confirmar</button>
+                </div>
+            </div>
+        </div>
         <!-- Menu de navegação inferior -->
         <nav class="barra-navegacao">
 

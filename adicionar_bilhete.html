@@ -14,6 +14,7 @@
     <script src="js/autenticacao.js" defer></script>
     <script src="js/saldo.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js" defer></script>
+    <script src="js/festivais.js" defer></script>
     <script src="js/adicionar_bilhete.js" defer></script>
 
     <!-- Script para ícones -->
@@ -47,7 +48,8 @@
 
             <h1 class="titulo-bilhete">Adicionar bilhete</h1>
             <p class="subtitulo-bilhete">
-                Escreve o código do teu bilhete ou lê o código QR.
+                Escreve o código do teu bilhete ou carrega uma imagem do QR.
+                <br>Exemplos de teste: PS4DEMO (4 de junho) ou SBPASSEDEMO (passe geral).
             </p>
 
             <!-- Separadores -->
@@ -69,7 +71,7 @@
                     <label for="codigo-bilhete">Código do bilhete</label>
                     <input type="text"
                            id="codigo-bilhete"
-                           placeholder="Ex.: MS2026AB12"
+                           placeholder="Ex.: PS4DEMO"
                            autocomplete="off"
                            autocapitalize="characters"
                            spellcheck="false"
@@ -85,7 +87,7 @@
                             <i class="fa-solid fa-qrcode"></i>
                         </span>
                         <span class="leitor-qr-vazio" id="leitor-qr-vazio">
-                            Aponta a câmara ao código QR
+                            Carrega uma imagem que contenha o código QR
                         </span>
                     </div>
 
@@ -113,6 +115,7 @@
             <div class="notificacao-texto">
                 <strong>Bilhete adicionado com sucesso</strong>
                 <span id="notificacao-bilhete-mensagem"></span>
+                <a id="ver-bilhete-adicionado" class="ligacao-confirmacao" href="inicio.html">Ver bilhete</a>
             </div>
             <button type="button" class="notificacao-fechar" id="notificacao-bilhete-fechar"
                     aria-label="Fechar notificação">×</button>

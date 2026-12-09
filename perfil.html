@@ -20,13 +20,13 @@
     <script src="js/perfil.js" defer></script>
 </head>
 
-<body>
+<body class="pagina-com-seletor">
     <main class="aplicacao">
 
         <!-- Cabeçalho -->
         <header class="barra-superior">
 
-            <a href="inicio.html" class="botao-voltar">←</a>
+            <a href="inicio.html" class="botao-voltar voltar-inicio" aria-label="Voltar ao início" title="Voltar ao início">← Início</a>
 
             <span class="titulo-cabecalho">BanDy</span>
 
@@ -37,37 +37,6 @@
         </header>
 
         <!-- Conteúdo do perfil -->
-        
-        <!-- PERFIL SEM LOGIN -->
-
-        <section class="conteudo-perfil" id="perfil-visitante" hidden>
-
-            <h2 class="titulo-perfil">O meu perfil</h2>
-
-            <div class="cartao-perfil">
-
-                <div class="avatar-perfil">
-                    <i class="fa-solid fa-user"></i>
-                </div>
-
-                <h3 class="nome-perfil">
-                    Bem-vindo à BanDy
-                </h3>
-
-                <p class="subtitulo-perfil">
-                    Inicia sessão para ver os teus dados.
-                </p>
-
-            </div>
-
-            <button type="button"
-                    class="botao-editar-perfil"
-                    id="botao-login">
-                Log-In
-            </button>
-
-        </section>
-
 
         <!-- PERFIL COM LOGIN -->
 
@@ -121,12 +90,7 @@
 
             </div>
 
-            <!-- Terminar sessão -->
-            <button type="button"
-                    class="botao-editar-perfil"
-                    id="botao-terminar-sessao">
-                Terminar sessão
-            </button>
+            <p class="texto-conta-conjunta">Perfil de demonstração. Para testar outro utilizador, usa o seletor abaixo da aplicação.</p>
 
         </section>
 
@@ -158,5 +122,11 @@
         </nav>
 
     </main>
+    <aside class="seletor-teste" aria-label="Controlos externos de teste">
+        <label for="utilizador-teste">Simular outro utilizador</label>
+        <select id="utilizador-teste"></select>
+        <button type="button" id="trocar-utilizador">Trocar utilizador</button>
+        <button type="button" id="repor-estado">Repor estado inicial do teste</button>
+    </aside>
 </body>
 </html>

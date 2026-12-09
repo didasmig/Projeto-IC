@@ -29,7 +29,7 @@ function obterDepositoPendente() {
             dados &&
             Number.isFinite(dados.valor) &&
             dados.valor > 0 &&
-            METODOS.includes(dados.metodo)
+            METODOS.includes(dados.metodo) && dados.utilizador === obterUtilizador()?.id
         ) {
             return dados;
         }
@@ -50,22 +50,7 @@ function formatarEuros(valor) {
 
 // Gerar uma referência Multibanco (só se ainda não existir)
 function referenciaMultibanco() {
-
-    if (!depositoPendente.referencia) {
-        const numero = String(
-            Math.floor(100000000 + Math.random() * 900000000)
-        );
-
-        depositoPendente.referencia =
-            numero.replace(/(\d{3})(\d{3})(\d{3})/, "$1 $2 $3");
-
-        sessionStorage.setItem(
-            CHAVE_DEPOSITO_PENDENTE,
-            JSON.stringify(depositoPendente)
-        );
-    }
-
-    return depositoPendente.referencia;
+    return "000 000 000"; // Referência fictícia, sem validade bancária.
 }
 
 /* =================================
@@ -115,7 +100,8 @@ function processarPagamento(mensagem) {
 
     document.getElementById("estado-processamento").textContent = mensagem;
 
-    setTimeout(concluirDeposito, 1500);
+    // Operação simulada: aplicar uma única vez, sem depender de uma app bancária.
+    concluirDeposito();
 }
 
 /* =================================
@@ -132,7 +118,7 @@ const validadores = {
             return { erro: "Número de telemóvel inválido (ex.: 912 345 678)." };
         }
 
-        return { mensagem: "Pedido enviado. Confirma o pagamento na app MB WAY..." };
+        return { mensagem: "Pedido MB WAY simulado." };
     },
 
     PayPal() {
@@ -147,15 +133,15 @@ const validadores = {
             return { erro: "Introduz a palavra-passe." };
         }
 
-        return { mensagem: "A autorizar pagamento no PayPal..." };
+        return { mensagem: "Autorização PayPal simulada." };
     },
 
     Multibanco() {
-        return { mensagem: "A confirmar o pagamento da referência..." };
+        return { mensagem: "Pagamento Multibanco simulado." };
     },
 
     ApplePay() {
-        return { mensagem: "A confirmar com Apple Pay..." };
+        return { mensagem: "Autorização Apple Pay simulada." };
     }
 };
 
@@ -178,6 +164,24 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const metodo = depositoPendente.metodo;
+    const regresso = depositoPendente.regresso;
+    if (regresso && /^comprar_bilhete\.html\?id=[a-z0-9-]+(?:&[a-z]+=[a-z0-9-]*)*$/i.test(regresso)) {
+        document.querySelectorAll('a[href="depositar.html"]').forEach(a => a.href = "depositar.html?regresso=" + encodeURIComponent(regresso));
+        const link = document.getElementById("regresso-deposito");
+        link.href = regresso;
+        link.textContent = "Voltar à compra";
+    }
+    const confirmacao = document.getElementById("popup-confirmar-deposito");
+    let mensagemPendente = "";
+    function cancelar() { confirmacao.hidden = true; mensagemPendente = ""; }
+    document.getElementById("cancelar-carregamento").addEventListener("click", cancelar);
+    confirmacao.addEventListener("click", e => { if (e.target === confirmacao) cancelar(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !confirmacao.hidden) cancelar(); });
+    document.getElementById("confirmar-carregamento").addEventListener("click", () => {
+        if (!mensagemPendente || emProcessamento) return;
+        confirmacao.hidden = true;
+        processarPagamento(mensagemPendente);
+    });
 
     document.getElementById("titulo-metodo").textContent =
         "Pagar com " + NOMES_METODOS[metodo];
@@ -186,7 +190,7 @@ document.addEventListener("DOMContentLoaded", () => {
         formatarEuros(depositoPendente.valor);
 
     if (metodo === "Multibanco") {
-        document.getElementById("mb-entidade").textContent = "21312";
+        document.getElementById("mb-entidade").textContent = "00000";
         document.getElementById("mb-referencia").textContent = referenciaMultibanco();
         document.getElementById("mb-montante").textContent =
             formatarEuros(depositoPendente.valor);
@@ -210,6 +214,9 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         erro.textContent = "";
-        processarPagamento(resultado.mensagem);
+        mensagemPendente = resultado.mensagem;
+        document.getElementById("texto-confirmar-deposito").textContent = "Carregar " + formatarEuros(depositoPendente.valor) + " na carteira pessoal por " + NOMES_METODOS[metodo] + "?";
+        confirmacao.hidden = false;
+        document.getElementById("cancelar-carregamento").focus();
     });
 });

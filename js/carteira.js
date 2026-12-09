@@ -89,9 +89,6 @@ function mostrarMovimentos() {
         return;
     }
 
-    // Guardar os 3 movimentos iniciais do HTML
-    const movimentosIniciais = listaMovimentos.innerHTML;
-
     // Obter movimentos da conta atual
     const movimentos = obterMovimentos();
 
@@ -181,28 +178,12 @@ function mostrarMovimentos() {
         listaMovimentos.appendChild(elementoMovimento);
     });
 
-    // Completar com os 3 movimentos de exemplo
-    const quantidadeRestante = Math.max(
-        0,
-        10 - movimentos.length
-    );
-
-    if (quantidadeRestante > 0) {
-
-        const recipiente = document.createElement("div");
-
-        recipiente.innerHTML = movimentosIniciais;
-
-        const movimentosAntigos = Array.from(
-            recipiente.querySelectorAll(".movimento")
-        );
-
-        movimentosAntigos
-            .slice(0, quantidadeRestante)
-            .forEach((movimento) => {
-                listaMovimentos.appendChild(movimento);
-            });
+    if (movimentos.length === 0) {
+        const vazio = document.createElement("p");
+        vazio.textContent = "Ainda não há movimentos.";
+        listaMovimentos.appendChild(vazio);
     }
 }
 
 mostrarMovimentos();
+window.addEventListener("pageshow", () => { mostrarSaldo(); mostrarMovimentos(); });

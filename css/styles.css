@@ -369,7 +369,7 @@ button {
 }
 
 .QR-code .botao-pagamento img {
-    width: 220px;
+    width: 160px;
     max-width: 100%;
     height: auto;
 }
@@ -1416,3 +1416,25 @@ a.popup-fechar {
     font-size: 14px;
     font-weight: bold;
 }
+
+/* Ações de bilhetes e confirmação */
+.botao-remover-bilhete {
+    padding: 8px; border: 1px solid var(--erro); border-radius: 8px;
+    color: var(--erro); background: var(--fundo); cursor: pointer;
+    font: inherit; font-size: 0.85rem;
+}
+.ligacao-confirmacao { color: inherit; text-decoration: underline; font-weight: bold; }
+
+.programacao-festival { padding: 12px; background: white; border-radius: 8px; }
+.programacao-festival h2 { font-size: 1.1rem; margin-bottom: 6px; }
+.programacao-festival ul { list-style: none; }
+.programacao-festival li { padding: 9px 0; border-bottom: 1px solid var(--borda); font-size: 0.9rem; }
+.programacao-festival li:last-child { border-bottom: 0; }
+.escolha-pagamento { display: grid; gap: 5px; margin: 0 20px 10px; }
+.escolha-pagamento select, .seletor-teste select { min-height: 44px; padding: 8px; font: inherit; width: 100%; }
+.seletor-teste { display: grid; gap: 8px; padding: 12px; width: 100%; max-width: 412px; margin: 0 auto; }
+.seletor-teste button { min-height: 44px; color: white; background: var(--roxo); border: 0; border-radius: 8px; }
+.pagina-com-seletor { flex-direction: column; }
+@media (min-width: 600px) { .pagina-com-seletor { flex-direction: row; gap: 20px; } .seletor-teste { margin: 0; max-width: 280px; } }
+
+.voltar-inicio { font-size: 14px; text-decoration: none; width: auto; }

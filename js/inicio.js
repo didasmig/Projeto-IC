@@ -9,11 +9,11 @@ function abrirFestival(nome, id) {
 
     // Festival com bilhete: abrir a página do festival
     if (id) {
-        window.location.href = "festival.html?id=" + encodeURIComponent(id);
+        window.location.href = "festival.html?id=" + encodeURIComponent(id) + "&origem=inicio";
         return;
     }
 
-    alert("Abrir: " + nome);
+    window.location.href = "adicionar_festival.html";
 }
 
 // ADICIONAR FESTIVAL
@@ -105,7 +105,11 @@ function mostrarFestivaisComBilhete() {
 
     const festivais = temSessao() ? obterFestivaisComBilhete() : [];
 
-    // Sem festivais adicionados: nada a mostrar
+    // Não mostrar cartões de exemplo que não têm conteúdo.
+    cartaoAtual.hidden = festivais.length === 0;
+    document.getElementById("sem-festivais").hidden = festivais.length > 0;
+    // Sem festivais: o botão "Adicionar Festival" ocupa a largura toda
+    document.querySelector(".festivals").classList.toggle("sem-festivais", festivais.length === 0);
     if (festivais.length === 0) {
         return;
     }
@@ -177,17 +181,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // Botão voltar
-    const botaoVoltar = document.querySelector(
-        '[data-action="back"]'
-    );
-
-    if (botaoVoltar) {
-        botaoVoltar.addEventListener("click", () => {
-            history.back();
-        });
-    }
-
     // Adicionar festival
     const botaoAdicionar = document.querySelector(
         '[data-action="add-festival"]'
@@ -201,7 +194,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Cartões dos festivais
-    document.querySelectorAll("[data-festival]")
+    document.querySelectorAll("[data-festival]:not(.festival-comprado)")
         .forEach((card) => {
 
             card.addEventListener("click", () => {
