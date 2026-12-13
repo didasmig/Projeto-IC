@@ -6,7 +6,7 @@
 
 const festivalCompra = obterFestivalDoEndereco();
 
-const MAXIMO_BILHETES = 4;
+const MAXIMO_BILHETES = 10;
 
 let bilheteEscolhido = null;
 let diaEscolhido = null;
@@ -153,6 +153,8 @@ document.addEventListener("DOMContentLoaded", () => {
     function atualizarTotal() {
 
         quantidadeValor.textContent = quantidadeEscolhida;
+        document.getElementById("quantidade-menos").disabled = quantidadeEscolhida <= 1;
+        document.getElementById("quantidade-mais").disabled = quantidadeEscolhida >= MAXIMO_BILHETES;
 
         totalCompra.textContent = formatarPreco(
             arredondar(bilheteEscolhido.preco * quantidadeEscolhida)

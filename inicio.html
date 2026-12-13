@@ -1,89 +1,54 @@
-
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>BanDy</title>
-
-    <link rel="stylesheet" href="./css/positions.css">
-    <link rel="stylesheet" href="./css/styles.css">
-
-
-    <script src="js/autenticacao.js" defer></script>
-    <script src="js/saldo.js" defer></script>
-    <script src="js/festivais.js" defer></script>
-    <script src="js/inicio.js" defer></script>
-
-    <script src="https://kit.fontawesome.com/81afda5663.js" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BanDy - In&iacute;cio</title>
+  <link rel="stylesheet" href="css/positions.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/autenticacao.js" defer></script>
+  <script src="js/saldo.js" defer></script>
+  <script src="js/festivais.js" defer></script>
+  <script src="js/inicio.js" defer></script>
+  <script src="https://kit.fontawesome.com/81afda5663.js" crossorigin="anonymous"></script>
 </head>
-
 <body>
-
-    <main class="app">
-
-        <!-- Cabeçalho -->
-        <header class="top-bar">
-            <span aria-hidden="true"></span>
-            <span class="titulo-cabecalho">
-                BanDy
-            </span>
-
-            <span class="saldo-cabecalho" data-saldo>
-                0,00 €
-            </span>
-        </header>
-
-        <!-- Logótipo -->
-        <section class="logo">
-            <h1>♫ BanDy APP</h1>
-        </section>
-
-        <!-- Festival em destaque -->
-        <section class="featured-section">
-            <p id="sem-festivais" class="subtitulo-bilhete" hidden>Ainda não tens festivais. Adiciona um bilhete para começar.</p>
-            <button class="featured-card" id="festival-atual" data-festival="Festival Atual">
-                Festival Atual
-            </button>
-        </section>
-
-        <!-- Cartões dos festivais -->
-        <section class="festivals">
-
-            <button class="festival-card add-card" data-action="add-festival">
-                <span>+</span>
-                <span>Adicionar Festival</span>
-            </button>
-
-            <button class="festival-card" id="festival-futuro" data-festival="Festival Futuro">
-                Festival Futuro
-            </button>
-
-        </section>
-
-        <!-- Menu inferior -->
-        <nav class="barra-navegacao">
-
-            <a href="inicio.html" class="botao-navegacao ativo">
-                <span class="icone-navegacao"><i class="fa-solid fa-house"></i></span>
-                <span>Início</span>
-            </a>
-
-            <a href="carteira.html" class="botao-navegacao">
-                <span class="icone-navegacao"><i class="fa-solid fa-wallet"></i></span>
-                <span>Carteira</span>
-            </a>
-
-            <a href="perfil.html" class="botao-navegacao">
-                <span class="icone-navegacao"><i class="fa-solid fa-user"></i></span>
-                <span>Perfil</span>
-            </a>
-
-        </nav>
-
-    </main>
-
+<main class="app inicio-app">
+  <header class="top-bar">
+    <a class="marca-inicio" href="inicio.html" aria-label="BanDy in&iacute;cio"><span class="marca-icone"><i class="fa-solid fa-music" aria-hidden="true"></i></span><strong>BanDy</strong></a>
+    <span class="saldo-inicio" data-saldo>0,00 &euro;</span>
+  </header>
+  <section class="conteudo-inicio">
+    <section class="boas-vindas-inicio">
+      <div><span class="etiqueta-inicio">A TUA CARTEIRA DE FESTIVAL</span><h1>Vive cada<br>momento.</h1><p>Bilhetes, compras e saldo, tudo no mesmo lugar.</p></div>
+      <span class="nota-musical-inicio" aria-hidden="true"><i class="fa-solid fa-music"></i></span>
+    </section>
+    <section class="destaque-inicio" aria-labelledby="titulo-proximo-festival">
+      <div class="cabecalho-seccao-inicio"><div><span class="etiqueta-inicio">EM DESTAQUE</span><h2 id="titulo-proximo-festival">O teu pr&oacute;ximo festival</h2></div><i class="fa-solid fa-ticket" aria-hidden="true"></i></div>
+      <p id="sem-festivais" class="mensagem-sem-festivais" hidden>Ainda n&atilde;o tens festivais associados. Adiciona um bilhete para come&ccedil;ar.</p>
+      <button class="featured-card" id="festival-atual" data-festival="Festival Atual" type="button"><span>Festival Atual</span></button>
+    </section>
+    <section class="atalhos-inicio" aria-labelledby="titulo-atalhos-inicio">
+      <div class="cabecalho-seccao-inicio"><div><span class="etiqueta-inicio">ACESSO R&Aacute;PIDO</span><h2 id="titulo-atalhos-inicio">O que procuras?</h2></div></div>
+      <div class="grelha-atalhos-inicio">
+        <a href="lojas.html" class="cartao-atalho-inicio"><span class="icone-atalho-inicio icone-lojas-inicio"><i class="fa-solid fa-store" aria-hidden="true"></i></span><strong>Lojas</strong><small>Comida e essenciais</small><i class="fa-solid fa-arrow-right seta-atalho-inicio" aria-hidden="true"></i></a>
+        <a href="carteira.html" class="cartao-atalho-inicio"><span class="icone-atalho-inicio icone-carteira-inicio"><i class="fa-solid fa-wallet" aria-hidden="true"></i></span><strong>Carteira</strong><small>Saldo e movimentos</small><i class="fa-solid fa-arrow-right seta-atalho-inicio" aria-hidden="true"></i></a>
+      </div>
+    </section>
+    <section class="festivais-inicio" aria-labelledby="titulo-festivais-inicio">
+      <div class="cabecalho-seccao-inicio cabecalho-festivais-inicio"><div><span class="etiqueta-inicio">A TUA AGENDA</span><h2 id="titulo-festivais-inicio">Os teus festivais</h2></div><button class="botao-adicionar-inicio" type="button" data-action="add-festival"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>Adicionar</span></button></div>
+      <div class="festivals">
+        <button class="festival-card add-card" data-action="add-festival" type="button"><span class="simbolo-adicionar-festival"><i class="fa-solid fa-plus" aria-hidden="true"></i></span><span>Adicionar festival</span><small>Associa um bilhete ou descobre eventos</small></button>
+        <button class="festival-card" id="festival-futuro" data-festival="Festival Futuro" type="button">Festival Futuro</button>
+      </div>
+    </section>
+  </section>
+  <nav class="barra-navegacao">
+    <a href="inicio.html" class="botao-navegacao ativo" aria-current="page"><span class="icone-navegacao"><i class="fa-solid fa-house"></i></span><span>In&iacute;cio</span></a>
+    <a href="carteira.html" class="botao-navegacao"><span class="icone-navegacao"><i class="fa-solid fa-wallet"></i></span><span>Carteira</span></a>
+    <a href="lojas.html" class="botao-navegacao"><span class="icone-navegacao"><i class="fa-solid fa-store"></i></span><span>Lojas</span></a>
+    <a href="perfil.html" class="botao-navegacao"><span class="icone-navegacao"><i class="fa-solid fa-user"></i></span><span>Perfil</span></a>
+  </nav>
+</main>
 </body>
 </html>
-

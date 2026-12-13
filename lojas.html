@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BanDy - Lojas</title>
+  <link rel="stylesheet" href="css/positions.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/autenticacao.js" defer></script>
+  <script src="js/saldo.js" defer></script>
+  <script src="js/lojas.js" defer></script>
+  <script src="https://kit.fontawesome.com/81afda5663.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<main class="aplicacao">
+  <header class="barra-superior"><a href="inicio.html" class="botao-voltar" aria-label="Voltar ao in&iacute;cio">&larr;</a><span class="titulo-cabecalho">BanDy</span><span class="saldo-cabecalho" data-saldo>0,00 &euro;</span></header>
+  <section class="conteudo-lojas">
+    <div class="cabecalho-lojas"><span class="etiqueta-lojas">FESTIVAL &middot; COM&Eacute;RCIO</span><h1>Lojas</h1><p>Descobre o que est&aacute; dispon&iacute;vel e escolhe onde queres comprar.</p></div>
+    <section class="carrinho-pagina" aria-labelledby="titulo-carrinho">
+      <div class="titulo-carrinho-pagina"><span class="icone-carrinho-pagina"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i></span><div><h2 id="titulo-carrinho">O teu carrinho <span id="contador-carrinho" class="contador-carrinho">0</span></h2><p id="resumo-carrinho">Ainda vazio</p></div></div>
+      <div id="itens-carrinho" class="itens-carrinho"></div>
+      <p id="carrinho-vazio" class="carrinho-vazio">Escolhe uma loja para começar.</p>
+      <div class="rodape-carrinho"><div class="total-carrinho"><span>Total</span><strong id="total-carrinho">0,00 &euro;</strong></div><button type="button" class="botao-checkout" id="botao-checkout" disabled>Finalizar compra</button></div>
+      <p class="aviso-checkout">O pagamento ser&aacute; debitado do saldo da tua carteira.</p>
+      <p id="mensagem-lojas" class="mensagem-lojas" role="status" aria-live="polite"></p>
+    </section>
+    <div class="titulo-lista-lojas"><h2>Lojas do festival</h2><span>Seleciona uma loja para ver os produtos</span></div>
+    <div class="filtros-lojas" id="filtros-lojas" aria-label="Filtrar lojas"></div>
+    <div class="lista-lojas" id="lista-lojas"></div>
+  </section>
+  <nav class="barra-navegacao">
+    <a href="inicio.html" class="botao-navegacao"><span class="icone-navegacao"><i class="fa-solid fa-house"></i></span><span>In&iacute;cio</span></a>
+    <a href="carteira.html" class="botao-navegacao"><span class="icone-navegacao"><i class="fa-solid fa-wallet"></i></span><span>Carteira</span></a>
+    <a href="lojas.html" class="botao-navegacao ativo" aria-current="page"><span class="icone-navegacao"><i class="fa-solid fa-store"></i></span><span>Lojas</span></a>
+    <a href="perfil.html" class="botao-navegacao"><span class="icone-navegacao"><i class="fa-solid fa-user"></i></span><span>Perfil</span></a>
+  </nav>
+</main>
+<div class="modal-lojas-fundo" id="modal-produtos" hidden>
+  <section class="modal-lojas" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-loja">
+    <button class="fechar-modal-lojas" type="button" data-fechar-modal aria-label="Fechar">&times;</button>
+    <h2 id="titulo-modal-loja"></h2><p class="descricao-modal-loja" id="descricao-modal-loja"></p>
+    <div class="lista-produtos-modal" id="lista-produtos-modal"></div>
+  </section>
+</div>
+<div class="popup-fundo" id="popup-compra-lojas" hidden>
+  <section class="popup popup-positivo popup-confirmacao-lojas" role="dialog" aria-modal="true" aria-labelledby="titulo-confirmacao-lojas">
+    <span class="icone-confirmacao-lojas" aria-hidden="true"><i class="fa-solid fa-circle-check"></i></span>
+    <h3 id="titulo-confirmacao-lojas">Compra conclu&iacute;da</h3>
+    <p class="popup-valor" id="valor-confirmacao-lojas"></p>
+    <p id="saldo-confirmacao-lojas"></p>
+    <button type="button" class="popup-fechar" id="fechar-confirmacao-lojas">Continuar</button>
+  </section>
+</div></body>
+</html>

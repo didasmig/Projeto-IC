@@ -45,16 +45,6 @@ if (botaoDepositar) {
     });
 }
 
-const botaoPagamento = document.querySelector(
-    '[data-acao="pagamento"]'
-);
-
-if (botaoPagamento) {
-    botaoPagamento.addEventListener("click", () => {
-        window.location.href = "pagamento.html";
-    });
-}
-
 const botaoTransferir = document.querySelector(
     '[data-acao="transferir"]'
 );

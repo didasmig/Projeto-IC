@@ -5,25 +5,22 @@
 
 
 :root {
-    --roxo: #0B4F9C;
-    --roxo-premido: #083C78;
-    --roxo-escuro: #072A52;
-    --roxo-claro: #DCEBFB;
-
-    --texto: #111114;
-    --texto-secundario: #3D3D45;
-    --borda: #8A8A94;
-    --borda-forte: #6E6E78;
-    --fundo: #FFFFFF;
-    --fundo-secundario: #EDEDF0;
-
-    --sucesso: #08692F;
-    --erro: #B3001B;
-    --aviso-fundo: #FFB000;
-    --aviso-texto: #8A5A00;
-
-    --conjunta: #006560;
-    --conjunta-claro: #D2EFEC;
+    --roxo: #1ED760;
+    --roxo-premido: #1DB954;
+    --roxo-escuro: #FFFFFF;
+    --roxo-claro: #1F1F1F;
+    --texto: #FFFFFF;
+    --texto-secundario: #B3B3B3;
+    --borda: #343434;
+    --borda-forte: #535353;
+    --fundo: #1F1F1F;
+    --fundo-secundario: #121212;
+    --sucesso: #1ED760;
+    --erro: #F15E6C;
+    --aviso-fundo: #F0C75E;
+    --aviso-texto: #121212;
+    --conjunta: #1ED760;
+    --conjunta-claro: #1F1F1F;
 }
 body {
     font-family: Arial, sans-serif;
@@ -40,7 +37,7 @@ button {
 
 .top-bar {
     border-bottom: 1px solid var(--borda);
-    background-color: #fff;
+    background-color: #1F1F1F;
 }
 
 .back-button {
@@ -114,7 +111,7 @@ button {
 
 .bottom-nav {
     border-top: 1px solid var(--borda);
-    background-color: #fff;
+    background-color: #1F1F1F;
 }
 
 .nav-button {
@@ -148,7 +145,7 @@ button {
 /* Cabeçalho */
 
 .barra-superior {
-    background-color: #fff;
+    background-color: #1F1F1F;
     border-bottom: 1px solid var(--borda);
 }
 
@@ -241,7 +238,7 @@ button {
 /* Menu inferior */
 
 .barra-navegacao {
-    background-color: #fff;
+    background-color: #1F1F1F;
     border-top: 1px solid var(--borda);
 }
 
@@ -311,7 +308,7 @@ button {
 .campo-valor-personalizado {
     border: 1px solid var(--borda-forte);
     border-radius: 5px;
-    background-color: #fff;
+    background-color: #1F1F1F;
 }
 
 .campo-valor-personalizado input {
@@ -404,7 +401,7 @@ button {
     max-width: 320px;
     padding: 24px;
     border-radius: 15px;
-    background-color: #fff;
+    background-color: #1F1F1F;
     text-align: center;
 }
 
@@ -478,7 +475,7 @@ button {
 }
 
 .informacoes-perfil {
-    background-color: #fff;
+    background-color: #1F1F1F;
     border-radius: 12px;
     box-shadow: 0 3px 7px rgb(0 0 0 / 8%);
 }
@@ -553,7 +550,7 @@ button {
     padding: 26px 22px;
     overflow-y: auto;
 
-    background-color: #fff;
+    background-color: #1F1F1F;
     border-radius: 15px;
     box-shadow: 0 8px 30px rgb(0 0 0 / 18%);
 
@@ -683,7 +680,7 @@ button {
     border: 1px solid var(--borda-forte);
     border-radius: 8px;
 
-    background-color: white;
+    background-color: #1F1F1F;
     color: var(--texto);
     font-size: 15px;
 }
@@ -748,7 +745,7 @@ button {
 .formulario-conta .botao-secundario {
     margin-top: 8px;
     border: 1.5px solid var(--roxo);
-    background: #fff;
+    background: #1F1F1F;
     color: var(--roxo);
 }
 
@@ -803,7 +800,7 @@ button {
     padding: 15px;
     border: 1.5px solid var(--borda-forte);
     border-radius: 12px;
-    background: #fff;
+    background: #1F1F1F;
 }
 
 .dados-multibanco div {
@@ -835,7 +832,7 @@ a.botao-secundario {
     padding: 12px;
     border: 1.5px solid var(--roxo);
     border-radius: 12px;
-    background: #fff;
+    background: #1F1F1F;
     color: var(--roxo);
     font-weight: 600;
 }
@@ -864,7 +861,7 @@ a.popup-fechar {
 
 .popup .popup-cancelar {
     border: 1.5px solid var(--roxo);
-    background-color: #fff;
+    background-color: #1F1F1F;
     color: var(--roxo);
 }
 
@@ -881,7 +878,7 @@ a.popup-fechar {
     padding: 12px 14px;
     border-left: 5px solid var(--sucesso);
     border-radius: 10px;
-    background-color: #fff;
+    background-color: #1F1F1F;
     box-shadow: 0 4px 14px rgb(0 0 0 / 25%);
 }
 
@@ -927,7 +924,7 @@ a.popup-fechar {
 .campo-pesquisa {
     border: 1px solid var(--borda-forte);
     border-radius: 5px;
-    background-color: #fff;
+    background-color: #1F1F1F;
     color: var(--texto-secundario);
 }
 
@@ -1030,7 +1027,7 @@ a.popup-fechar {
 .formulario-bilhete input[type="text"] {
     border: 1px solid var(--borda-forte);
     border-radius: 8px;
-    background-color: #fff;
+    background-color: #1F1F1F;
     color: var(--texto);
     font-size: 16px;
     letter-spacing: 1px;
@@ -1077,7 +1074,7 @@ a.popup-fechar {
 .botao-secundario-bilhete {
     border: 1.5px solid var(--roxo);
     border-radius: 8px;
-    background-color: #fff;
+    background-color: #1F1F1F;
     color: var(--roxo);
     font-size: 15px;
     font-weight: bold;
@@ -1277,7 +1274,7 @@ a.popup-fechar {
 .botao-remover-festival {
     border: 1.5px solid var(--erro);
     border-radius: 8px;
-    background-color: #fff;
+    background-color: #1F1F1F;
     color: var(--erro);
     font-size: 15px;
     font-weight: bold;
@@ -1307,7 +1304,7 @@ a.popup-fechar {
 
 .qr-bilhete {
     border-radius: 8px;
-    background-color: #fff;
+    background-color: #1F1F1F;
     image-rendering: pixelated;
 }
 
@@ -1328,7 +1325,7 @@ a.popup-fechar {
 
 .zoom-qr-imagem {
     border-radius: 8px;
-    background-color: #fff;
+    background-color: #1F1F1F;
     image-rendering: pixelated;
 }
 
@@ -1397,7 +1394,7 @@ a.popup-fechar {
 
 .popup-negativo .popup-cancelar {
     border: 1.5px solid var(--erro);
-    background-color: #fff;
+    background-color: #1F1F1F;
     color: var(--erro);
 }
 
@@ -1425,7 +1422,7 @@ a.popup-fechar {
 }
 .ligacao-confirmacao { color: inherit; text-decoration: underline; font-weight: bold; }
 
-.programacao-festival { padding: 12px; background: white; border-radius: 8px; }
+.programacao-festival { padding: 12px; background: #1F1F1F; border-radius: 8px; }
 .programacao-festival h2 { font-size: 1.1rem; margin-bottom: 6px; }
 .programacao-festival ul { list-style: none; }
 .programacao-festival li { padding: 9px 0; border-bottom: 1px solid var(--borda); font-size: 0.9rem; }
@@ -1438,3 +1435,95 @@ a.popup-fechar {
 @media (min-width: 600px) { .pagina-com-seletor { flex-direction: row; gap: 20px; } .seletor-teste { margin: 0; max-width: 280px; } }
 
 .voltar-inicio { font-size: 14px; text-decoration: none; width: auto; }
+
+
+
+
+/* Sistema visual comum BanDy, inspirado no Spotify */
+body{background:#2A2A2A;color:#FFFFFF;font-family:Arial,sans-serif}
+.app,.aplicacao{background:#121212;color:#FFFFFF}
+.top-bar,.barra-superior{flex-shrink:0;height:55px;min-height:55px;background:#121212;border-bottom:1px solid #343434}
+.barra-superior{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:0 18px}
+.top-bar{display:flex;align-items:center;justify-content:space-between;padding:0 18px}
+.barra-superior .botao-voltar{display:grid;z-index:1;flex:0 0 32px;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:10px;background:#1F1F1F;color:#1ED760;font-size:18px;text-decoration:none}
+.barra-superior .titulo-cabecalho{position:absolute;left:50%;display:block;width:max-content;margin:0;transform:translateX(-50%);color:#FFFFFF;font-size:17px;font-weight:bold;white-space:nowrap}
+.barra-superior .titulo-cabecalho::before{position:absolute;top:50%;right:calc(100% + 7px);display:grid;place-items:center;width:30px;height:30px;transform:translateY(-50%);border-radius:9px;background:#1F1F1F;color:#1ED760;content:"\266B";font-size:15px}
+.barra-superior .saldo-cabecalho,.saldo-inicio{flex-shrink:0;margin-left:auto;padding:7px 11px;border-radius:20px;background:#1F1F1F;color:#1ED760;font-size:12px;font-weight:bold}
+.inicio-app .top-bar{position:relative;justify-content:space-between;padding:0 18px}
+.inicio-app .marca-inicio{position:absolute;left:50%;display:block;width:max-content;transform:translateX(-50%);color:#FFFFFF;text-decoration:none;white-space:nowrap}
+.inicio-app .marca-inicio strong{display:block;text-align:center;font-size:18px}
+.inicio-app .marca-icone{position:absolute;top:50%;right:calc(100% + 7px);display:grid;place-items:center;width:30px;height:30px;transform:translateY(-50%);border-radius:9px;background:#1F1F1F;color:#1ED760;font-size:14px}
+.barra-navegacao,.bottom-nav{z-index:10;display:flex;align-items:center;justify-content:space-around;flex-shrink:0;width:100%;height:70px;margin-top:auto;border-top:1px solid #343434;background:#121212}
+.botao-navegacao,.nav-button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:100%;color:#B3B3B3;font-size:11px;text-decoration:none}
+.botao-navegacao.ativo,.nav-button.active{color:#1ED760}
+.icone-navegacao,.nav-icon{font-size:21px}
+.conteudo-bilhete,.conteudo-carteira,.conteudo-compra,.conteudo-deposito,.conteudo-festivais,.conteudo-festival,.conteudo-metodo,.conteudo-pagamento,.conteudo-perfil,.conteudo-transferencia,.conteudo-lojas{color:#FFFFFF}
+.titulo-bilhete,.titulo-deposito,.titulo-festivais,.titulo-festival,.titulo-perfil,.titulo-transferencia,.titulo-Pagamento,.titulo-conta-conjunta,.cabecalho-lojas h1,.titulo-lista-lojas h2{color:#FFFFFF;font-size:21px;font-weight:bold;letter-spacing:-.25px}
+.subtitulo-bilhete,.subtitulo-deposito,.subtitulo-pagamento,.subtitulo-perfil,.cabecalho-lojas p,.aviso-checkout{color:#B3B3B3}
+.cartao-saldo,.cartao-perfil,.informacoes-perfil,.cartaz-festival,.cartao-loja,.carrinho-pagina,.produto-loja,.produto-modal-loja,.modal-lojas,.popup,.programacao-festival,.resumo-deposito,.dados-multibanco,.notificacao,.cartao-bilhete,.cartao-conta{border-color:#343434;border-radius:14px;background:#1F1F1F;color:#FFFFFF;--texto:#FFFFFF;--texto-secundario:#B3B3B3;--borda:#343434;box-shadow:0 4px 14px #00000030}
+.cartao-saldo h2,.cartao-perfil h2,.informacoes-perfil h2,.cartaz-festival,.cartao-loja,.carrinho-pagina h2,.produto-loja h3,.produto-modal-loja h3,.popup h3,.programacao-festival h2{color:#FFFFFF}
+.valor-saldo,.botao-ocultar-saldo{color:#1ED760}
+.cartao-loja{box-shadow:0 4px 14px #00000040}.cor-coral{background:#302020;color:#FF777F}.cor-ambar{background:#282828;color:#1ED760}.cor-verde{background:#1E2A22;color:#1ED760}
+.featured-card{border:0;border-radius:14px;background:linear-gradient(135deg,#1ED760,#1DB954);color:#121212;box-shadow:0 4px 14px #00000040}
+.festival-card:not(.add-card){border:1px solid #343434;border-radius:13px;background:#1F1F1F;color:#FFFFFF}
+.add-card,.festivals .festival-card.add-card{background:#1F1F1F;color:#1ED760;border:1px dashed #535353}
+.botao-operacao,.botao-valor,.campo-metodo-pagamento select,.separadores-bilhete button,.botao-secundario,.botao-secundario-bilhete,.modal-bandy-secundario{border:1px solid #444444;border-radius:10px;background:#282828;color:#FFFFFF}
+.botao-confirmar-deposito,.botao-comprar-bilhete,.botao-confirmar-bilhete,.botao-checkout,.botao-adicionar-carrinho,.botao-editar-perfil,.modal-bandy-botao,.popup-fechar:not(.popup-cancelar):not(.popup-perigo),.formulario-transferencia button,.seletor-teste button,.botao-valor.selecionado,.modal-bandy-separadores button.selecionado{border:0;border-radius:10px;background:#1ED760;color:#121212;font-weight:bold}
+.botao-operacao-perigo,.botao-perigo,.popup-perigo{background:#F15E6C;color:#121212}
+button{font-family:inherit;transition:filter .15s ease,transform .15s ease}button:hover{filter:brightness(1.08)}button:active{transform:scale(.985)}button:focus-visible,a:focus-visible{outline:3px solid #1ED760;outline-offset:2px}
+input,textarea,select,.campo-valor-personalizado{border:1px solid #444444;border-radius:9px;background:#282828;color:#FFFFFF;font:inherit}
+input::placeholder,textarea::placeholder{color:#B3B3B3}
+.modal-bandy-fundo,.popup-fundo,.modal-lojas-fundo{background:rgb(0 0 0 / 74%)}
+.popup-positivo{border-top:5px solid #1ED760}.popup-positivo h3,.popup-positivo .popup-valor{color:#1ED760}.popup-positivo .popup-fechar{background:#1ED760;color:#121212}
+.popup-negativo{border-top:5px solid #F15E6C}.popup-negativo h3,.popup-negativo .popup-valor{color:#F15E6C}.popup-negativo .popup-fechar{background:#F15E6C;color:#121212}.popup-negativo .popup-cancelar{border:1px solid #F15E6C;background:#282828;color:#FFFFFF}
+.popup-confirmacao-bilhete #confirmar-compra-cancelar{border:1px solid #535353;background:#282828;color:#FFFFFF}.popup-confirmacao-bilhete #confirmar-compra-confirmar{background:#1ED760;color:#121212}
+.popup-confirmacao-lojas #titulo-confirmacao-lojas,.popup-confirmacao-lojas #valor-confirmacao-lojas{color:#1ED760}.popup-confirmacao-lojas #fechar-confirmacao-lojas{background:#1ED760;color:#121212}
+.filtro-loja{border:1px solid #444444;border-radius:20px;background:#282828;color:#B3B3B3}.filtro-loja.selecionado{border-color:#1ED760;background:#1ED760;color:#121212}
+.fechar-modal-lojas{border:0;background:#282828;color:#FFFFFF}.produto-modal-loja,.carrinho-pagina{background:#1F1F1F}.carrinho-pagina .quantidade-carrinho button,.controles-produto-modal button,.quantidade-carrinho button{border-color:#535353;background:#282828;color:#FFFFFF}
+.inicio-app{background:#121212}.boas-vindas-inicio{border:1px solid #343434;background:linear-gradient(135deg,#1F1F1F,#282828);color:#FFFFFF}.boas-vindas-inicio h1{color:#FFFFFF}.boas-vindas-inicio p{color:#B3B3B3}.boas-vindas-inicio .etiqueta-inicio,.etiqueta-inicio{color:#1ED760}
+.cabecalho-seccao-inicio h2{color:#FFFFFF}.cabecalho-seccao-inicio>i{color:#1ED760}.destaque-inicio .featured-card{border:1px solid #343434;background:#1F1F1F;color:#FFFFFF}.destaque-inicio .featured-card small{color:#B3B3B3}.inicio-app .destaque-inicio .featured-card{background:#1F1F1F;color:#FFFFFF}
+.mensagem-sem-festivais,.cartao-atalho-inicio,.inicio-app .festivals .festival-card{border-color:#343434;background:#1F1F1F;color:#FFFFFF}.cartao-atalho-inicio small,.festivals .festival-card small{color:#B3B3B3}.icone-lojas-inicio,.icone-carteira-inicio,.simbolo-adicionar-festival,.botao-adicionar-inicio{background:#282828;color:#1ED760}
+.valor-negativo{color:#F15E6C}.valor-positivo{color:#1ED760}.link-iniciar-sessao{color:#1ED760}
+@media(min-width:600px){.app,.aplicacao{border:1px solid #343434;border-radius:22px;box-shadow:0 18px 55px #00000070}.barra-navegacao{border-radius:0 0 22px 22px}}
+/* Ritmo comum para conteudo e controlos */
+.conteudo-bilhete,.conteudo-carteira,.conteudo-compra,.conteudo-deposito,.conteudo-festivais,.conteudo-festival,.conteudo-metodo,.conteudo-pagamento,.conteudo-perfil,.conteudo-transferencia,.conteudo-lojas{padding-left:22px;padding-right:22px}
+.botao-operacao,.botao-valor,.botao-confirmar-deposito,.botao-comprar-bilhete,.botao-confirmar-bilhete,.botao-checkout,.botao-adicionar-carrinho,.botao-editar-perfil,.botao-secundario,.botao-secundario-bilhete,.modal-bandy-botao,.modal-bandy-secundario,.popup-fechar,.formulario-transferencia button,.seletor-teste button{min-height:42px;border-radius:11px}
+.operacoes-carteira{gap:10px}
+.popup-botoes{display:flex;gap:10px}
+
+/* Cartao de proximo festival em destaque */
+.inicio-app .destaque-inicio .featured-card{position:relative;gap:7px;padding-right:60px;border:0;background:linear-gradient(115deg,#1ED760,#1DB954);color:#121212;box-shadow:0 6px 20px #1ed76030}
+.inicio-app .destaque-inicio .featured-card span{color:#121212}
+.inicio-app .destaque-inicio .featured-card small{color:#164D2B}
+.inicio-app .destaque-inicio .featured-card::after{position:absolute;top:50%;right:16px;display:grid;place-items:center;width:34px;height:34px;transform:translateY(-50%);border-radius:50%;background:#121212;color:#1ED760;content:"\2192";font-size:20px}
+
+.nome-perfil{color:#FFFFFF}
+
+
+.inicio-app .destaque-inicio .featured-card::after{background:transparent;color:#121212}
+
+
+/* Cabecalhos mais legiveis */
+.top-bar,.barra-superior{height:62px;min-height:62px}
+.barra-superior .titulo-cabecalho,.inicio-app .marca-inicio strong{font-size:20px}
+.barra-superior .saldo-cabecalho,.saldo-inicio{padding:8px 12px;font-size:14px}
+
+/* Contraste de texto em cartoes escuros e opcoes de bilhete */
+.opcao-bilhete{border-color:#444444;background:#1F1F1F;color:#FFFFFF}
+.opcao-bilhete strong,.opcao-bilhete .opcao-preco{color:#FFFFFF}
+.opcao-bilhete small{color:#B3B3B3}
+.opcao-bilhete.selecionado{border-color:#1ED760;background:#1ED760;color:#121212}
+.opcao-bilhete.selecionado strong,.opcao-bilhete.selecionado .opcao-preco{color:#121212}
+.opcao-bilhete.selecionado small{color:#164D2B}
+.quantidade-bilhete button:disabled{opacity:.35;cursor:not-allowed}
+.quantidade-bilhete button[hidden]{display:none}
+
+
+/* Resumo do deposito: valor longo sem quebrar o euro */
+.conteudo-metodo .resumo-deposito{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.conteudo-metodo .resumo-deposito span{max-width:100%;color:#B3B3B3;line-height:1.35}
+.conteudo-metodo .resumo-deposito strong{max-width:100%;color:#1ED760;font-size:clamp(16px,4.5vw,22px);line-height:1.2;white-space:nowrap}
+
+/* A acao destrutiva fica no fim da conta conjunta */
+.acao-eliminar-conta{margin-top:28px;padding-top:20px;border-top:1px solid #343434}
+.botao-eliminar-conta{width:100%;min-height:48px;justify-content:space-between}

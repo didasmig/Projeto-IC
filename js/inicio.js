@@ -182,16 +182,9 @@ document.addEventListener("DOMContentLoaded", () => {
 document.addEventListener("DOMContentLoaded", () => {
 
     // Adicionar festival
-    const botaoAdicionar = document.querySelector(
-        '[data-action="add-festival"]'
-    );
-
-    if (botaoAdicionar) {
-        botaoAdicionar.addEventListener(
-            "click",
-            adicionarFestival
-        );
-    }
+    document.querySelectorAll('[data-action="add-festival"]').forEach((botaoAdicionar) => {
+        botaoAdicionar.addEventListener("click", adicionarFestival);
+    });
 
     // Cartões dos festivais
     document.querySelectorAll("[data-festival]:not(.festival-comprado)")

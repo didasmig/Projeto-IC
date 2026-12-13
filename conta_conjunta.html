@@ -27,16 +27,14 @@
         <!-- Cabeçalho -->
         <header class="barra-superior">
 
-            <a href="carteira.html" class="botao-voltar">
-                ←
-            </a>
+            <a href="carteira.html" class="botao-voltar">&larr;</a>
 
             <span class="titulo-cabecalho">
                 BanDy
             </span>
 
             <span class="saldo-cabecalho" data-saldo>
-                0,00 €
+0,00 &euro;
             </span>
         </header>
 
@@ -90,7 +88,7 @@
                             <h2 id="nome-conta-conjunta">Conta Conjunta</h2>
 
                             <p class="valor-saldo" id="saldo-conjunta">
-                                0,00 €
+0,00 &euro;
                             </p>
                         </div>
 
@@ -127,23 +125,9 @@
 
                     <button class="botao-operacao"
                             type="button"
-                            data-conjunta="pagar">
-                        <span>Pagamento</span>
-                        <span class="icone-operacao">🛒</span>
-                    </button>
-
-                    <button class="botao-operacao"
-                            type="button"
                             data-conjunta="membro">
                         <span>Adicionar membro</span>
                         <span class="icone-operacao"><i class="fa-solid fa-users"></i></span>
-                    </button>
-
-                    <button class="botao-operacao botao-operacao-perigo"
-                            type="button"
-                            data-conjunta="eliminar">
-                        <span>Eliminar conta conjunta</span>
-                        <span class="icone-operacao"><i class="fa-solid fa-trash"></i></span>
                     </button>
 
                 </section>
@@ -208,6 +192,12 @@
                     <div class="lista-movimentos" id="lista-movimentos-conjunta"></div>
 
                 </section>
+                <section class="acao-eliminar-conta" aria-label="A&ccedil;&atilde;o irrevers&iacute;vel">
+                    <button class="botao-operacao botao-operacao-perigo botao-eliminar-conta" type="button" data-conjunta="eliminar">
+                        <span>Eliminar conta conjunta</span>
+                        <span class="icone-operacao"><i class="fa-solid fa-trash" aria-hidden="true"></i></span>
+                    </button>
+                </section>
 
             </section>
 
@@ -241,7 +231,7 @@
             </a>
 
 
-            <a href="perfil.html" class="botao-navegacao">
+            <a href="lojas.html" class="botao-navegacao"><span class="icone-navegacao"><i class="fa-solid fa-store"></i></span><span>Lojas</span></a><a href="perfil.html" class="botao-navegacao">
                 <span class="icone-navegacao"><i class="fa-solid fa-user"></i></span>
                 <span>Perfil</span>
             </a>
