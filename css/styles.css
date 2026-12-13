@@ -1527,3 +1527,7 @@ input::placeholder,textarea::placeholder{color:#B3B3B3}
 /* A acao destrutiva fica no fim da conta conjunta */
 .acao-eliminar-conta{margin-top:28px;padding-top:20px;border-top:1px solid #343434}
 .botao-eliminar-conta{width:100%;min-height:48px;justify-content:space-between}
+
+/* Modais das lojas contidos na moldura da app */
+.modal-lojas-fundo .modal-lojas{width:calc(100% - 32px);max-width:380px;max-height:min(75vh,640px);margin:0 auto}
+@media(max-height:520px){.modal-lojas-fundo .modal-lojas{max-height:calc(100dvh - 100px)}}
